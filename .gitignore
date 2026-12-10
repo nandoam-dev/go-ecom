@@ -1,0 +1,16 @@
+# Air build output
+tmp/
+
+# Compiled binaries
+go-ecom
+*.exe
+*.test
+*.out
+
+# Environment/secrets
+.env
+
+# Editor/OS files
+.idea/
+.vscode/
+.DS_Store
