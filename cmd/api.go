@@ -1,6 +1,7 @@
 package main
 
 import (
+	"go-ecom/internal/products"
 	"log"
 	"net/http"
 	"time"
@@ -27,6 +28,10 @@ func (app *application) mount() http.Handler {
 	r.Get("/health", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("all good"))
 	})
+
+	productService := products.NewService()
+	productHandler := products.NewHandler(productService)
+	r.Get("/products", productHandler.ListProducts)
 
 	return r
 }
